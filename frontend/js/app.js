@@ -869,7 +869,7 @@ async function loadSubjects() {
         let response;
 
         try {
-          response = await fetch("http://127.0.0.1:8000/api/answer-questions", {
+          response = await fetch("https://studyspace-ai-backend-86ty.onrender.com/api/answer-questions", {
             method: "POST",
             body: formData,
             signal: controller.signal
