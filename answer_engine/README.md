@@ -1,0 +1,1 @@
+# Answer Engine\nNext module: retrieve only chunks permitted by the selected subject/unit or personal-library scope. Return answers with document and page citations; say when the source lacks enough information.\n

@@ -1,0 +1,1 @@
+# PDF Engine\nNext module: validate uploaded PDFs, extract text page-by-page with PyMuPDF, split into searchable chunks, and store page references.\n

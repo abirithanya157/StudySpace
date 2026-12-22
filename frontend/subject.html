@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySpace - Subject</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f5f6fb;
+            color: #252943;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        .muted {
+            color: #777d91;
+        }
+
+        .back {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 9px;
+            background: #e7e9f8;
+            cursor: pointer;
+        }
+
+        .section {
+            margin-top: 30px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px #0000000a;
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+
+        .card button {
+            background: #635bdb;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .material {
+            margin-bottom: 12px;
+            padding: 17px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 18px;
+            }
+        }
+
+/* UNIT CARDS - PURPLE PINK NEON GLOW */
+
+.card {
+    position: relative;
+    border: 1px solid #e2d5ff;
+    border-radius: 18px;
+    transition: all 0.35s ease;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #bd75ff;
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #f4eaff,
+        #fff0fb
+    );
+
+    box-shadow:
+        0 0 10px #c77dff,
+        0 0 22px #d9a4ff,
+        0 0 35px rgba(240,181,255,0.7);
+}
+
+.card button:hover {
+    background: #7138db;
+    box-shadow: 0 0 15px #c084fc;
+    transform: scale(1.05);
+}
+
+/* Personal material cards */
+.material {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.material:hover {
+    transform: translateX(5px);
+    background: #f8f1ff;
+    box-shadow: 0 0 15px #d9a4ff;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <div>
+            <p class="muted">STUDYSPACE / MY SUBJECTS</p>
+            <h1 id="subjectName">My Subject</h1>
+            <p class="muted">Your personal learning workspace</p>
+        </div>
+
+        <button class="back" onclick="history.back()">
+            ← Back to Dashboard
+        </button>
+    </div>
+
+    <section class="section">
+        <h2>Academic Learning</h2>
+        <p class="muted">
+            Study each unit using its own learning materials.
+        </p>
+
+        <div class="grid" id="unitGrid"></div>
+    </section>
+
+    <section class="section">
+        <h2>Personal Materials</h2>
+        <p class="muted">
+            Keep your personal study materials separately.
+        </p>
+
+        <div class="material">📄 Question Papers</div>
+        <div class="material">⭐ Important Questions</div>
+        <div class="material">📚 Reference Materials</div>
+        <div class="material">📝 My Notes</div>
+    </section>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const subject = params.get("name") || "My Subject";
+
+        document.getElementById("subjectName").textContent = subject;
+
+        const unitGrid = document.getElementById("unitGrid");
+
+        for (let i = 1; i <= 5; i++) {
+            const card = document.createElement("div");
+            card.className = "card";
+
+            const heading = document.createElement("h3");
+            heading.textContent = "Unit " + i;
+
+            const description = document.createElement("p");
+            description.className = "muted";
+            description.textContent = "Upload PDF and study this unit.";
+
+            const button = document.createElement("button");
+            button.textContent = "Open Unit";
+
+            button.addEventListener("click", () => {
+    window.location.href =
+        "unit.html?subject=" + encodeURIComponent(subject) +
+        "&unit=" + i;
+});
+
+            card.append(heading, description, button);
+            unitGrid.appendChild(card);
+        }
+    </script>
+
+</body>
+</html>

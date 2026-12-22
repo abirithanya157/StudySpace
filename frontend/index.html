@@ -1,0 +1,467 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudySpace</title>
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    /* FLOATING BACKGROUND */
+
+    .ambient-scene {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .float-book {
+      position: absolute;
+      font-size: 27px;
+      opacity: 0.42;
+      filter: drop-shadow(0 5px 8px rgba(91,45,145,.2));
+      animation: bookDrift 12s ease-in-out infinite;
+    }
+
+    .book-one {
+      top: 18%;
+      right: 8%;
+    }
+
+    .book-two {
+      top: 62%;
+      left: 27%;
+      font-size: 22px;
+      animation-delay: -4s;
+    }
+
+    .book-three {
+      top: 82%;
+      right: 24%;
+      font-size: 24px;
+      animation-delay: -7s;
+    }
+
+    @keyframes bookDrift {
+      0%,100% {
+        transform: translateY(0) rotate(-8deg);
+      }
+      50% {
+        transform: translateY(-28px) rotate(9deg);
+      }
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -60px;
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid rgba(112,65,173,.32);
+      border-radius: 50%;
+      background: rgba(255,255,255,.22);
+      animation: bubbleRise 13s linear infinite;
+    }
+
+    .bubble-one {
+      left: 18%;
+    }
+
+    .bubble-two {
+      left: 48%;
+      width: 10px;
+      height: 10px;
+      animation-delay: -5s;
+    }
+
+    .bubble-three {
+      left: 78%;
+      width: 22px;
+      height: 22px;
+      animation-delay: -9s;
+    }
+
+    @keyframes bubbleRise {
+      0% {
+        transform: translateY(0);
+        opacity: 0;
+      }
+      15% {
+        opacity: .55;
+      }
+      50% {
+        transform: translateY(-50vh) translateX(18px);
+      }
+      100% {
+        transform: translateY(-110vh) translateX(-15px);
+        opacity: 0;
+      }
+    }
+
+    .sparkle {
+      position: absolute;
+      color: #8051b7;
+      font-size: 17px;
+      opacity: .35;
+      animation: sparkleTwinkle 3s ease-in-out infinite;
+    }
+
+    .sparkle-one {
+      top: 25%;
+      left: 35%;
+    }
+
+    .sparkle-two {
+      top: 72%;
+      right: 12%;
+      animation-delay: 1s;
+    }
+
+    .sparkle-three {
+      top: 45%;
+      right: 35%;
+      animation-delay: 2s;
+    }
+
+    @keyframes sparkleTwinkle {
+      0%,100% {
+        opacity: .15;
+        transform: scale(.7) rotate(0deg);
+      }
+      50% {
+        opacity: .8;
+        transform: scale(1.2) rotate(45deg);
+      }
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* MASCOT - NO BORDER OR BACKGROUND */
+
+    .mini-study {
+      margin-top: auto;
+      margin-bottom: 15px;
+      padding: 0;
+      text-align: center;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      position: relative;
+      overflow: visible;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* EXTRA LARGE ORIGINAL MASCOT */
+
+    .study-buddy-image {
+      display: block;
+      width: 100%;
+      max-width: 260px;
+      height: 280px;
+      object-fit: contain;
+      object-position: center;
+      margin: 0 auto 5px;
+      padding: 0;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      background: transparent;
+      border-radius: 0;
+    }
+
+    /* BOTTOM SLOGAN */
+
+    .study-bottom {
+      font-size: 12px;
+      font-weight: bold;
+      color: #9864b6;
+      text-align: center;
+      white-space: nowrap;
+      margin: 0;
+      padding: 0;
+    }
+
+    @media (max-height: 750px) {
+      .study-buddy-image {
+        height: 230px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .float-book,
+      .bubble,
+      .sparkle {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- FLOATING DECORATIONS -->
+
+  <div class="ambient-scene" aria-hidden="true">
+
+    <span class="float-book book-one">📖</span>
+    <span class="float-book book-two">📚</span>
+    <span class="float-book book-three">📕</span>
+
+    <span class="bubble bubble-one"></span>
+    <span class="bubble bubble-two"></span>
+    <span class="bubble bubble-three"></span>
+
+    <span class="sparkle sparkle-one">✦</span>
+    <span class="sparkle sparkle-two">✧</span>
+    <span class="sparkle sparkle-three">✦</span>
+
+  </div>
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      StudySpace <span>✦</span>
+    </div>
+
+    <p class="muted">YOUR LEARNING SPACE</p>
+
+    <nav>
+      <a class="active" href="#dashboard">▦ Dashboard</a>
+      <a href="#subjects">▤ My Subjects</a>
+      <a href="#library">▣ Personal Library</a>
+      <a href="#tasks">◷ Task Scheduler</a>
+    </nav>
+
+    <!-- STUDYSPACE MASCOT -->
+
+    <div class="mini-study">
+
+      <img
+        class="study-buddy-image"
+        src="./assets/studyspace-mascot.png"
+        alt="StudySpace Mascot"
+      >
+
+      <div class="study-bottom">
+        DREAM • LEARN • GROW ✨
+      </div>
+
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+
+  <main class="main">
+
+    <header class="topbar">
+
+      <div>
+        <p class="muted">PERSONAL STUDY WORKSPACE</p>
+        <h1>Good day! 👋</h1>
+      </div>
+
+      <div class="avatar">S</div>
+
+    </header>
+
+    <!-- WELCOME SECTION -->
+
+    <section id="dashboard" class="welcome">
+
+      <div>
+        <p class="eyebrow">YOUR STUDY COMPANION</p>
+
+        <h2>
+          Everything you study,<br>
+          in one organised place.
+        </h2>
+
+        <p class="muted">
+          Manage subjects, keep PDFs, find answers from your materials and plan your tasks.
+        </p>
+      </div>
+
+      <div class="welcome-icon">✧</div>
+
+    </section>
+
+    <!-- SUBJECTS -->
+
+    <section class="section" id="subjects">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">LEARNING</p>
+          <h2>My Subjects</h2>
+        </div>
+
+        <button id="addSubject" class="primary">
+          ＋ Add subject
+        </button>
+
+      </div>
+
+      <div id="subjectGrid" class="grid">
+
+        <article class="subject-card" data-subject="Data Science">
+
+          <div class="subject-icon blue">▥</div>
+
+          <h3>Data Science</h3>
+
+          <p class="muted">5 units · Add syllabus</p>
+
+          <button class="text-button">
+            Open subject →
+          </button>
+
+        </article>
+
+        <article class="subject-card" data-subject="Python">
+
+          <div class="subject-icon purple">{ }</div>
+
+          <h3>Python</h3>
+
+          <p class="muted">Manage your units</p>
+
+          <button class="text-button">
+            Open subject →
+          </button>
+
+        </article>
+
+        <article class="subject-card" data-subject="Computer Networks">
+
+          <div class="subject-icon green">⌘</div>
+
+          <h3>Computer Networks</h3>
+
+          <p class="muted">Manage your units</p>
+
+          <button class="text-button">
+            Open subject →
+          </button>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- LIBRARY AND TASKS -->
+
+    <section class="section two-col">
+
+      <article class="panel" id="library">
+
+        <div class="section-heading">
+
+          <div>
+            <p class="eyebrow">YOUR FILES</p>
+            <h2>Personal Library</h2>
+          </div>
+
+          <span class="pill">
+            Separate from units
+          </span>
+
+        </div>
+
+        <div class="quick-row">
+
+          <span class="file-icon">PDF</span>
+
+          <div>
+            <b>Question Papers</b>
+            <p class="muted">
+              Previous year and internal papers
+            </p>
+          </div>
+
+        </div>
+
+        <div class="quick-row">
+
+          <span class="file-icon">PDF</span>
+
+          <div>
+            <b>Important Questions</b>
+            <p class="muted">
+              Your saved question collections
+            </p>
+          </div>
+
+        </div>
+
+        <div class="quick-row">
+
+          <span class="file-icon">PDF</span>
+
+          <div>
+            <b>Reference Materials</b>
+            <p class="muted">
+              Extra notes and books
+            </p>
+          </div>
+
+        </div>
+
+      </article>
+
+      <article class="panel" id="tasks">
+
+        <div class="section-heading">
+
+          <div>
+            <p class="eyebrow">STAY ON TRACK</p>
+            <h2>Task Scheduler</h2>
+          </div>
+
+          <button id="addTask" class="secondary">
+            ＋ Add task
+          </button>
+
+        </div>
+
+        <div id="taskList">
+
+          <p class="muted">
+            No tasks yet. Add your first study task.
+          </p>
+
+        </div>
+
+      </article>
+
+    </section>
+
+    <footer>
+      StudySpace · Modular project starter
+    </footer>
+
+  </main>
+
+  <!-- JAVASCRIPT -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

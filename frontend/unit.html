@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudySpace - Unit</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    background: #f5f6fb;
+    color: #252943;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+button {
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 9px;
+    background: #635bdb;
+    color: white;
+    cursor: pointer;
+}
+
+.panel {
+    margin-top: 30px;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px #0000000a;
+}
+
+.muted { color: #777d91; }
+
+input[type="file"] {
+    display: block;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <p class="muted">STUDYSPACE / ACADEMIC LEARNING</p>
+        <h1 id="unitTitle">Unit 1</h1>
+        <p id="subjectTitle" class="muted"></p>
+    </div>
+
+    <button onclick="history.back()">← Back</button>
+</header>
+
+<section class="panel">
+    <h2>Unit Materials</h2>
+    <p class="muted">
+        Upload PDFs belonging to this unit.
+    </p>
+
+    <input type="file" accept=".pdf" multiple>
+</section>
+
+<section class="panel">
+    <h2>Ask Questions</h2>
+    <p class="muted">
+        Your PDF-based question and answer system will be added here.
+    </p>
+</section>
+
+<script>
+const params = new URLSearchParams(location.search);
+const subject = params.get("subject") || "Subject";
+const unit = params.get("unit") || "1";
+
+document.getElementById("unitTitle").textContent = "Unit " + unit;
+document.getElementById("subjectTitle").textContent = subject;
+</script>
+
+</body>
+</html>
